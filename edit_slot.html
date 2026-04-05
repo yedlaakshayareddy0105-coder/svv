@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Slot</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+
+            /* 🌙 SAME BACKGROUND AS ADMIN */
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+        }
+
+        body::before {
+            content: "⚕ 💊 🏥 💉 🩺 ⚕ 💊 🏥 💉 🩺";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            font-size: 50px;
+            opacity: 0.05;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 40px;
+            color: #00e6e6;
+        }
+
+        .form-box {
+            background: rgba(255,255,255,0.08);
+            padding: 25px;
+            width: 350px;
+            margin: 40px auto;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        select, input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: none;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #00e6e6;
+            color: black;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #00b3b3;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            text-decoration: none;
+            background: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<a href="/admin_dashboard" class="back-btn">← Back</a>
+
+<h2>Edit Slot</h2>
+
+<div class="form-box">
+    <form method="post">
+
+        <!-- 👨‍⚕️ DOCTOR DROPDOWN -->
+        <select name="doctor" required>
+            <option>Select Doctor</option>
+            <option value="Dr. Meena" {% if slot[1]=='Dr. Meena' %}selected{% endif %}>Dr. Meena (Pediatrician)</option>
+            <option value="Dr. Ravi" {% if slot[1]=='Dr. Ravi' %}selected{% endif %}>Dr. Ravi (Cardiologist)</option>
+            <option value="Dr. Priya" {% if slot[1]=='Dr. Priya' %}selected{% endif %}>Dr. Priya (Dermatologist)</option>
+            <option value="Dr. Arun" {% if slot[1]=='Dr. Arun' %}selected{% endif %}>Dr. Arun (Orthopedic)</option>
+            <option value="Dr. Kiran" {% if slot[1]=='Dr. Kiran' %}selected{% endif %}>Dr. Kiran (Neurologist)</option>
+            <option value="Dr. Sneha" {% if slot[1]=='Dr. Sneha' %}selected{% endif %}>Dr. Sneha (Gynecologist)</option>
+            <option value="Dr. Raj" {% if slot[1]=='Dr. Raj' %}selected{% endif %}>Dr. Raj (ENT Specialist)</option>
+            <option value="Dr. Anil" {% if slot[1]=='Dr. Anil' %}selected{% endif %}>Dr. Anil (General Physician)</option>
+            <option value="Dr. Divya" {% if slot[1]=='Dr. Divya' %}selected{% endif %}>Dr. Divya (Psychiatrist)</option>
+            <option value="Dr. Mohan" {% if slot[1]=='Dr. Mohan' %}selected{% endif %}>Dr. Mohan (Dentist)</option>
+        </select>
+
+        <!-- 📅 DATE -->
+        <input type="date" name="date" value="{{ slot[2] }}" required>
+
+        <!-- ⏰ TIME DROPDOWN -->
+        <select name="time" required>
+            <option {% if slot[3]=='09:00 AM' %}selected{% endif %}>09:00 AM</option>
+            <option {% if slot[3]=='09:30 AM' %}selected{% endif %}>09:30 AM</option>
+            <option {% if slot[3]=='10:00 AM' %}selected{% endif %}>10:00 AM</option>
+            <option {% if slot[3]=='10:30 AM' %}selected{% endif %}>10:30 AM</option>
+            <option {% if slot[3]=='11:00 AM' %}selected{% endif %}>11:00 AM</option>
+            <option {% if slot[3]=='11:30 AM' %}selected{% endif %}>11:30 AM</option>
+            <option {% if slot[3]=='12:00 PM' %}selected{% endif %}>12:00 PM</option>
+            <option {% if slot[3]=='12:30 PM' %}selected{% endif %}>12:30 PM</option>
+            <option {% if slot[3]=='02:00 PM' %}selected{% endif %}>02:00 PM</option>
+            <option {% if slot[3]=='02:30 PM' %}selected{% endif %}>02:30 PM</option>
+            <option {% if slot[3]=='03:00 PM' %}selected{% endif %}>03:00 PM</option>
+            <option {% if slot[3]=='03:30 PM' %}selected{% endif %}>03:30 PM</option>
+            <option {% if slot[3]=='04:00 PM' %}selected{% endif %}>04:00 PM</option>
+            <option {% if slot[3]=='04:30 PM' %}selected{% endif %}>04:30 PM</option>
+            <option {% if slot[3]=='05:00 PM' %}selected{% endif %}>05:00 PM</option>
+            <option {% if slot[3]=='05:30 PM' %}selected{% endif %}>05:30 PM</option>
+            <option {% if slot[3]=='06:00 PM' %}selected{% endif %}>06:00 PM</option>
+        </select>
+
+        <br><br>
+        <button type="submit">Update Slot</button>
+
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .profile-box {
+            width: 60%;
+            margin: 40px auto;
+            background: linear-gradient(135deg, #6f42c1, #8e44ad);
+            padding: 30px;
+            border-radius: 15px;
+            color: white;
+            position: relative;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .form-row label {
+            width: 200px;
+            font-weight: bold;
+        }
+
+        .form-row input,
+        .form-row select,
+        .form-row textarea {
+            width: 250px;
+            padding: 8px;
+            border-radius: 6px;
+            border: none;
+        }
+
+        textarea {
+            height: 60px;
+        }
+
+        .save-btn {
+            display: none;
+            margin: 20px auto;
+            background: #28a745;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* 🔹 TOP LEFT */
+        .top-left {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+
+        .top-left a {
+            background: #007bff;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        /* 🔹 TOP RIGHT BUTTONS */
+        .top-right {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .top-right button {
+            margin-left: 10px;
+            padding: 8px 15px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .view-btn { background: #17a2b8; color: white; }
+        .edit-btn { background: orange; color: white; }
+
+        /* ✅ FIX: Make disabled fields visible */
+        input:disabled,
+        textarea:disabled,
+        select:disabled {
+            background: rgba(255,255,255,0.9);
+            color: black;
+            font-weight: bold;
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+<div class="top-left">
+    <a href="/dashboard">⬅ Dashboard</a>
+</div>
+
+<!-- 🔹 VIEW / EDIT BUTTONS -->
+<div class="top-right">
+    <button class="view-btn" onclick="setViewMode()">View</button>
+    <button class="edit-btn" onclick="setEditMode()">Edit</button>
+</div>
+
+<div class="profile-box">
+
+    <h2>My Profile</h2>
+
+    <form action="/save_profile" method="POST">
+
+        <div class="form-row">
+            <label>Full Name</label>
+            <input type="text" name="name" value="{{ data[2] if data else '' }}">
+        </div>
+
+        <div class="form-row">
+            <label>Date of Birth</label>
+            <input type="date" name="dob" value="{{ data[3] if data else '' }}">
+        </div>
+
+        <div class="form-row">
+            <label>Gender</label>
+            <select name="gender">
+                <option>{{ data[4] if data else 'Select' }}</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="form-row">
+            <label>Phone</label>
+            <input type="text" name="phone" value="{{ data[5] if data else '' }}">
+        </div>
+
+        <div class="form-row">
+            <label>Address</label>
+            <textarea name="address">{{ data[6] if data else '' }}</textarea>
+        </div>
+
+        <h2>Emergency Contact</h2>
+
+        <div class="form-row">
+            <label>Contact Name</label>
+            <input type="text" name="e_name" value="{{ data[10] if data else '' }}">
+        </div>
+
+        <div class="form-row">
+            <label>Contact Phone</label>
+            <input type="text" name="e_phone" value="{{ data[11] if data else '' }}">
+        </div>
+
+        <h2>Medical Info</h2>
+
+        <div class="form-row">
+            <label>Blood Group</label>
+            <input type="text" name="blood" value="{{ data[7] if data else '' }}">
+        </div>
+
+        <div class="form-row">
+            <label>Allergies</label>
+            <textarea name="allergies">{{ data[8] if data else '' }}</textarea>
+        </div>
+
+        <div class="form-row">
+            <label>Medications</label>
+            <textarea name="meds">{{ data[9] if data else '' }}</textarea>
+        </div>
+
+        <button type="submit" class="save-btn" id="saveBtn">Save Profile</button>
+
+    </form>
+</div>
+
+<script>
+function setViewMode() {
+    document.querySelectorAll("input, textarea, select").forEach(el => {
+        el.setAttribute("disabled", true);
+    });
+    document.getElementById("saveBtn").style.display = "none";
+}
+
+function setEditMode() {
+    document.querySelectorAll("input, textarea, select").forEach(el => {
+        el.removeAttribute("disabled");
+    });
+    document.getElementById("saveBtn").style.display = "block";
+}
+
+// Default → VIEW MODE
+window.onload = setViewMode;
+</script>
+
+</body>
+</html>
+
+

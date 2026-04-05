@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Appointment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        #doctorSelect, #dateSelect {
+            width: 220px;
+            padding: 8px;
+            margin: 5px;
+            border-radius: 6px;
+        }
+
+        table {
+            margin-top: 40px;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+            background: white;
+            color: black;
+        }
+
+        #msgBox {
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+            color: white;
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+<!-- 🔹 TOP NAV -->
+<div style="display:flex; justify-content:space-between; padding:15px 30px;">
+    
+    <a href="/dashboard"
+       style="background:#007bff;color:white;padding:10px 20px;border-radius:8px;text-decoration:none;">
+        ← Dashboard
+    </a>
+
+    <a href="/my_appointments"
+       style="background:#28a745;color:white;padding:10px 20px;border-radius:8px;text-decoration:none;">
+        My Appointments →
+    </a>
+
+</div>
+
+<h2 style="text-align:center;">Select Appointment Slot</h2>
+
+<!-- 🔹 SELECT -->
+<div style="text-align:center; margin-top:20px;">
+    
+    <select id="doctorSelect">
+        <option value="">-- Select Doctor --</option>
+        {% for d in doctors %}
+            <option value="{{ d[1] }}">
+                 {{ d[1] }} ({{ d[2] }})
+            </option>
+        {% endfor %}
+    </select>
+
+    <input type="date" id="dateSelect">
+</div>
+
+<!-- 🔹 MESSAGE -->
+<div id="msgBox">
+    {% if msg == "booked" %}
+        ❌ Slot already booked!
+    {% elif msg == "success" %}
+        ✅ Appointment booked successfully!
+    {% endif %}
+</div>
+
+<!-- 🔹 TABLE -->
+<h3 style="text-align:center; margin-top:30px;">Available Slots</h3>
+
+<table id="slotTable" style="display:none;">
+<tr>
+    <th>Doctor</th>
+    <th>Date</th>
+    <th>Time</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+
+<tbody id="tableBody"></tbody>
+</table>
+
+<script>
+const slots = JSON.parse('{{ slots | tojson | safe }}');
+const booked = JSON.parse('{{ booked | tojson | safe }}');
+
+const doctorSelect = document.getElementById("doctorSelect");
+const dateSelect = document.getElementById("dateSelect");
+const table = document.getElementById("slotTable");
+const tableBody = document.getElementById("tableBody");
+const msgBox = document.getElementById("msgBox");
+
+// ✅ GET TODAY DATE
+let today = new Date().toISOString().split("T")[0];
+
+// ✅ CHECK SELECTION
+function checkSelection() {
+    if (doctorSelect.value && dateSelect.value) {
+        renderTable();
+    } else {
+        table.style.display = "none";
+    }
+}
+
+doctorSelect.addEventListener("change", checkSelection);
+dateSelect.addEventListener("change", checkSelection);
+
+// ✅ TABLE RENDER
+function renderTable() {
+    tableBody.innerHTML = "";
+
+    let doctor = doctorSelect.value;
+    let date = dateSelect.value;
+
+    let filtered = slots.filter(s =>
+        s[1] === doctor && s[2] === date
+    );
+
+    if (filtered.length === 0) {
+        table.style.display = "none";
+        msgBox.innerHTML = "⚠ No slots available for selected date";
+        return;
+    }
+
+    table.style.display = "table";
+
+    filtered.forEach(s => {
+        let doctorName = s[1];
+        let slotDate = s[2];
+        let time = s[3];
+
+        let isBooked = booked.some(b =>
+            b[0] === doctorName && b[1] === slotDate && b[2] === time
+        );
+
+        let status = "";
+
+        if (slotDate < today) {
+            status = "<span style='color:gray;font-weight:bold;'>Completed</span>";
+        } else if (isBooked) {
+            status = "<span style='color:red;font-weight:bold;'>Booked</span>";
+        } else {
+            status = "<span style='color:green;font-weight:bold;'>Available</span>";
+        }
+
+        let row = `<tr>
+            <td>${doctorName}</td>
+            <td>${slotDate}</td>
+            <td>${time}</td>
+            <td>${status}</td>
+
+            <td>
+                ${
+                    (slotDate < today) ? "✔ Completed" :
+                    (!isBooked ? `
+                    <form method="post" action="/book_slot">
+                        <input type="hidden" name="doctor" value="${doctorName}">
+                        <input type="hidden" name="date" value="${slotDate}">
+                        <input type="hidden" name="time" value="${time}">
+                        <button style="background:#28a745;color:white;padding:5px 10px;border:none;border-radius:5px;">
+                            Book
+                        </button>
+                    </form>
+                    ` : "<span style='color:red;font-weight:bold;'>Booked</span>")
+                }
+            </td>
+        </tr>`;
+
+        tableBody.innerHTML += row;
+    });
+}
+
+</script>
+
+</body>
+</html>

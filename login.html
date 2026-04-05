@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="login-body">
+
+<div class="floating-icons">
+    <i class="fas fa-syringe"></i>
+    <i class="fas fa-pills"></i>
+    <i class="fas fa-bed"></i>
+    <i class="fas fa-briefcase-medical"></i>
+    <i class="fas fa-stethoscope"></i>
+</div>
+
+<div class="login-container">
+    <div class="login-box">
+
+        <h2><i class="fas fa-hospital"></i> Hospital Appointment Booking</h2>
+
+        <!-- 🔴 USER / ADMIN SLIDE TOGGLE -->
+        <div class="toggle-container">
+            <div class="toggle-slider" id="slider"></div>
+
+            <button type="button" class="toggle-btn active" id="userBtn" onclick="setMode('user')">
+                User
+            </button>
+
+            <button type="button" class="toggle-btn" id="adminBtn" onclick="setMode('admin')">
+                Admin
+            </button>
+        </div>
+
+        <form method="post">
+
+            <input type="hidden" name="mode" id="mode" value="user">
+
+            <div class="input-box">
+                <i class="fas fa-envelope left-icon"></i>
+                <input type="email" name="email" placeholder="Enter Email" required>
+            </div>
+
+            <div class="input-box">
+                <i class="fas fa-lock left-icon"></i>
+                <input type="password" name="password" id="password" placeholder="Enter Password" required>
+                <i class="fas fa-eye toggle-password" onclick="togglePassword()"></i>
+            </div>
+
+            <button type="submit">Login</button>
+
+            {% if error %}
+                <p class="error-msg">{{ error }}</p>
+            {% endif %}
+
+        </form>
+
+        <!-- 🔴 FIXED HERE -->
+        <p id="registerText">New User? <a href="/register">Register</a></p>
+
+    </div>
+</div>
+
+<script>
+function togglePassword() {
+    const password = document.getElementById("password");
+    password.type = password.type === "password" ? "text" : "password";
+}
+
+function setMode(mode) {
+    const slider = document.getElementById("slider");
+    const userBtn = document.getElementById("userBtn");
+    const adminBtn = document.getElementById("adminBtn");
+    const registerText = document.getElementById("registerText");
+
+    document.getElementById("mode").value = mode;
+
+    if (mode === "admin") {
+        slider.style.left = "50%";
+        adminBtn.classList.add("active");
+        userBtn.classList.remove("active");
+
+        // 🔴 HIDE REGISTER
+        registerText.style.display = "none";
+
+    } else {
+        slider.style.left = "0%";
+        userBtn.classList.add("active");
+        adminBtn.classList.remove("active");
+
+        // 🔴 SHOW REGISTER
+        registerText.style.display = "block";
+    }
+}
+
+// 🔴 DEFAULT MODE = USER
+window.onload = function() {
+    setMode("user");
+}
+</script>
+
+</body>
+</html>

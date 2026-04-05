@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Appointments</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+<h2 style="text-align:center;">All Appointments</h2>
+
+<div style="text-align:center;">
+    <a href="/admin_dashboard">⬅ Back</a>
+</div>
+
+<div style="margin-top:20px; text-align:center;">
+
+{% for a in data %}
+    <div style="margin:10px; background:white; color:black; padding:10px; border-radius:8px;">
+        <b>User:</b> {{ a[1] }} |
+        <b>Doctor:</b> {{ a[2] }} |
+        <b>Date:</b> {{ a[3] }} |
+        <b>Time:</b> {{ a[4] }}
+    </div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>

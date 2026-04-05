@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            width: 300px;
+            color: black;
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+<div class="top-bar">
+    <h2>Welcome, {{ user }}</h2>
+    <a href="/logout" class="logout-btn">Logout</a>
+</div>
+
+<div class="dashboard-options">
+
+    <div class="big-card green" onclick="location.href='/book'">
+        <i class="fas fa-calendar-plus"></i>
+        <p>Book Appointment</p>
+    </div>
+
+    <div class="big-card blue" onclick="location.href='/my_appointments'">
+        <i class="fas fa-calendar-check"></i>
+        <p>My Appointments</p>
+    </div>
+
+    <div class="big-card orange" onclick="location.href='/profile'">
+        <i class="fas fa-user"></i>
+        <p>My Profile</p>
+    </div>
+
+    <div class="big-card purple" onclick="location.href='/medical_records'">
+        <i class="fas fa-file-medical"></i>
+        <p>Medical Records</p>
+    </div>
+
+</div>
+
+<!-- POPUP -->
+<div id="profilePopup" class="popup">
+    <div class="popup-content">
+        <h3>⚠ Complete Your Profile</h3>
+        <p>Please fill your profile before booking appointment.</p>
+
+        <button onclick="goToProfile()" 
+        style="background:#007bff;color:white;padding:10px;border:none;border-radius:8px;">
+            Go to Profile
+        </button>
+    </div>
+</div>
+
+<script>
+let profileComplete = "{{ profile_complete }}" === "True";
+
+if (!profileComplete) {
+    document.getElementById("profilePopup").style.display = "flex";
+}
+
+function goToProfile() {
+    window.location.href = "/profile";
+}
+</script>
+
+</body>
+</html>
+
+
